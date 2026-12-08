@@ -76,13 +76,16 @@ const all = Object.values(snap.collections).flatMap((c) => c.variables);
 const byName = new Map(all.map((v) => [v.name, v]));
 
 const px = (n: number) => (n === 0 ? "0" : `${n}px`);
+/** Font sizes and line heights in rem (16 px = 1rem) so they follow the reader's own text-size setting. */
+const rem = (n: number) => (n === 0 ? "0" : `${+(n / 16).toFixed(4)}rem`);
+const isTypeScale = (v: Variable) => v.scopes?.some((s) => s === "FONT_SIZE" || s === "LINE_HEIGHT") ?? false;
 function render(v: Variable, value: Value): string {
   if (typeof value === "object" && value !== null && "alias" in value) {
     const target = byName.get(value.alias);
     if (!target) throw new Error(`${v.name}: alias to unknown variable "${value.alias}"`);
     return `var(${cssVar(target)})`;
   }
-  if (v.type === "FLOAT" && typeof value === "number") return px(value);
+  if (v.type === "FLOAT" && typeof value === "number") return isTypeScale(v) ? rem(value) : px(value);
   return String(value);
 }
 

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Body text is now 16/24 (was 14/20), matching Figma `Startline / Body`, so second-language readers can read comfortably
+- Font sizes and line heights are emitted in rem, so text follows the reader's own browser or OS text-size setting
 - Contrast fixes synced from Figma (Dec 8): `Text/Error` → Red/700, `Text/Success` → Green/800, `Text/Warning` → Amber/900 (was 3.1:1),
   `Border/Default` → new Neutral/600 (3.5:1, was 1.6:1), `Neutral/Slate` darkened (secondary text 5.0:1 on sand)
 - Increased-contrast themes now reach 7:1 for every text role: IC Light primary action, brand surface, brand and info text,

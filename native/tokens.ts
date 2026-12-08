@@ -388,8 +388,8 @@ export const textStyles = {
   },
   "body": {
     "fontFamily": "PlusJakartaSans_400Regular",
-    "fontSize": 14,
-    "lineHeight": 20,
+    "fontSize": 16,
+    "lineHeight": 24,
     "letterSpacing": 0
   },
   "button": {

@@ -106,7 +106,7 @@ Themes: `light` (default), `dark`, `ic-light`, `ic-dark` (high contrast) via `da
 |---|---|---|---|---|
 | Startline / Screen heading | `text-screen-heading` | Plus Jakarta Sans Bold | 24/30px | Screen title, one per screen. |
 | Startline / Card title | `text-card-title` | Plus Jakarta Sans SemiBold | 16/22px | Titles inside cards and list items. |
-| Startline / Body | `text-body` | Plus Jakarta Sans Regular | 14/20px | Default body copy. |
+| Startline / Body | `text-body` | Plus Jakarta Sans Regular | 16/24px | Body copy. 16/24 so second-language readers under stress can read comfortably (matches iOS body size range). |
 | Startline / Button | `text-button` | Plus Jakarta Sans SemiBold | 14/20px | Button and action labels. |
 | Startline / Label | `text-label` | Plus Jakarta Sans SemiBold | 12/16px | Field labels, badge and chip text. |
 | Startline / Caption | `text-caption` | Plus Jakarta Sans Regular | 12/16px | Helper text, metadata, timestamps. |

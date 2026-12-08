@@ -94,8 +94,8 @@
   --text-card-title: var(--startline-font-size-md);
   --text-card-title--line-height: var(--startline-line-height-card);
   --text-card-title--font-weight: 600;
-  --text-body: var(--startline-font-size-sm);
-  --text-body--line-height: var(--startline-line-height-sm);
+  --text-body: var(--startline-font-size-md);
+  --text-body--line-height: var(--startline-line-height-md);
   --text-body--font-weight: 400;
   --text-button: var(--startline-font-size-sm);
   --text-button--line-height: var(--startline-line-height-sm);
