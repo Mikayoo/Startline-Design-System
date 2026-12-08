@@ -24,7 +24,7 @@ Use **semantic colour tokens** (below) in components — never primitives or raw
 | Background/Brand Subtle | `*-background-brand-subtle` | `--startline-background-brand-subtle` | Teal/50 (#f0faf8) | Adaptive/subtle (#2b4540) | Light brand tint for highlighted sections. |
 | Background/Subtle | `*-background-subtle` | `--startline-background-subtle` | Neutral/Mist (#f3f7f6) | Adaptive/raised (#253936) | Neutral tint for quiet sections and muted areas. |
 | Border/Brand | `*-border-brand` | `--startline-border-brand` | Teal/300 (#8fd8d3) | Adaptive/teal (#83ded2) | Brand outline for selected or emphasised items. |
-| Border/Default | `*-border-default` | `--startline-border-default` | Neutral/300 (#c2d0cd) | Adaptive/line (#718e86) | Default border for fields and outlined controls. |
+| Border/Default | `*-border-default` | `--startline-border-default` | Neutral/600 (#7a8d8a) | Adaptive/line (#718e86) | Default border for fields and outlined controls. At least 3:1 against surfaces so field edges stay visible (WCAG 1.4.11). |
 | Border/Disabled | `*-border-disabled` | `--startline-border-disabled` | Neutral/100 (#e6eeec) | Adaptive/subtle (#2b4540) | Borders of disabled controls. |
 | Border/Glass | `*-border-glass` | `--startline-border-glass` | Overlay/White 28 (#ffffff47) | Overlay/White 28 (#ffffff47) | Hairline for glass controls on photos. Same in every mode. |
 | Border/Subtle | `*-border-subtle` | `--startline-border-subtle` | Neutral/100 (#e6eeec) | Adaptive/subtle (#2b4540) | Hairline dividers and quiet card outlines. |
@@ -32,7 +32,7 @@ Use **semantic colour tokens** (below) in components — never primitives or raw
 | Elevation/Shadow Subtle | `*-elevation-shadow-subtle` | `--startline-elevation-shadow-subtle` | Shadow/Ink 07 (#17333212) | Shadow/Black 24 (#0000003d) | Shadow colour for low elevation (Startline / Elevation / 100 and 200). Dark modes use a stronger black so the edge still reads. |
 | Focus/Ring | `*-focus-ring` | `--startline-focus-ring` | Teal/700 (#087f7a) | Adaptive/teal (#83ded2) | Focus outline on any keyboard-focused control. Always 2 px (Border/Focus) with an offset. |
 | Navigation/Foreground Active | `*-navigation-foreground-active` | `--startline-navigation-foreground-active` | Navigation/Active (#0d5c63) | Adaptive/teal (#83ded2) | Icon and label of the active bottom-navigation tab. |
-| Navigation/Foreground Inactive | `*-navigation-foreground-inactive` | `--startline-navigation-foreground-inactive` | Neutral/Slate (#607371) | Adaptive/secondary (#b8ccc7) | Icon and label of inactive bottom-navigation tabs. |
+| Navigation/Foreground Inactive | `*-navigation-foreground-inactive` | `--startline-navigation-foreground-inactive` | Neutral/Slate (#596b69) | Adaptive/secondary (#b8ccc7) | Icon and label of inactive bottom-navigation tabs. |
 | Overlay/Photo Bottom | `*-overlay-photo-bottom` | `--startline-overlay-photo-bottom` | Overlay/Deep 92 (#052925eb) | Overlay/Deep 92 (#052925eb) | Photo hero gradient — bottom stop (white title stays readable). |
 | Overlay/Photo Middle | `*-overlay-photo-middle` | `--startline-overlay-photo-middle` | Overlay/Deep 05 (#0529250d) | Overlay/Deep 05 (#0529250d) | Photo hero gradient — middle stop (photo shows through). |
 | Overlay/Photo Top | `*-overlay-photo-top` | `--startline-overlay-photo-top` | Overlay/Deep 25 (#05292540) | Overlay/Deep 25 (#05292540) | Photo hero gradient — top stop (keeps the tag readable). |
@@ -52,16 +52,16 @@ Use **semantic colour tokens** (below) in components — never primitives or raw
 | Surface/Warm | `*-surface-warm` | `--startline-surface-warm` | Sand/100 (#f8f2e8) | Adaptive/canvas (#111c1b) | Warm app canvas behind cards (sand). |
 | Text/Brand | `*-text-brand` | `--startline-text-brand` | Teal/800 (#066965) | Adaptive/teal (#83ded2) | Brand-coloured text: links, highlighted words, brand moments. |
 | Text/Disabled | `*-text-disabled` | `--startline-text-disabled` | Neutral/500 (#8a9b98) | Adaptive/line (#718e86) | Text in disabled controls. |
-| Text/Error | `*-text-error` | `--startline-text-error` | Red/600 (#c84f45) | Adaptive/error (#ffb4ab) | Error messages and validation text. |
+| Text/Error | `*-text-error` | `--startline-text-error` | Red/700 (#a83f37) | Adaptive/error (#ffb4ab) | Error messages and validation text. |
 | Text/Info | `*-text-info` | `--startline-text-info` | Teal/800 (#066965) | Adaptive/teal (#83ded2) | Informational text, e.g. inside Status/Info Subtle. |
 | Text/Inverse | `*-text-inverse` | `--startline-text-inverse` | Neutral/White (#ffffff) | Adaptive/actionInk (#103a35) | Text and icons on Action/Primary or Surface/Brand fills. |
 | Text/On Danger | `*-text-on-danger` | `--startline-text-on-danger` | Neutral/White (#ffffff) | Adaptive/errorInk (#5c1712) | Text and icons placed on Action/Danger. |
 | Text/On Media | `*-text-on-media` | `--startline-text-on-media` | Neutral/White (#ffffff) | Neutral/White (#ffffff) | Text over photos or dark imagery. Stays white in every mode. |
 | Text/On Media Subtle | `*-text-on-media-subtle` | `--startline-text-on-media-subtle` | Overlay/White 80 (#ffffffcc) | Overlay/White 80 (#ffffffcc) | Secondary text on photos and deep brand cards. |
 | Text/Primary | `*-text-primary` | `--startline-text-primary` | Neutral/Ink (#173332) | Adaptive/text (#f4f4ee) | Default text colour for headings and body copy. |
-| Text/Secondary | `*-text-secondary` | `--startline-text-secondary` | Neutral/Slate (#607371) | Adaptive/secondary (#b8ccc7) | Supporting text: helper text, metadata, captions. |
-| Text/Success | `*-text-success` | `--startline-text-success` | Green/600 (#2e8a57) | Adaptive/success (#9edab2) | Success messages and completed states. |
-| Text/Warning | `*-text-warning` | `--startline-text-warning` | Amber/700 (#b57c18) | Adaptive/warn (#f7d08a) | Warning messages; pair with an icon or label. |
+| Text/Secondary | `*-text-secondary` | `--startline-text-secondary` | Neutral/Slate (#596b69) | Adaptive/secondary (#b8ccc7) | Supporting text: helper text, metadata, captions. |
+| Text/Success | `*-text-success` | `--startline-text-success` | Green/800 (#1e6e44) | Adaptive/success (#9edab2) | Success messages and completed states. |
+| Text/Warning | `*-text-warning` | `--startline-text-warning` | Amber/900 (#8a5a0b) | Adaptive/warn (#f7d08a) | Warning messages; pair with an icon or label. |
 
 Themes: `light` (default), `dark`, `ic-light`, `ic-dark` (high contrast) via `data-theme`, or automatic from the device.
 
