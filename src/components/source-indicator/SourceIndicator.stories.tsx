@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { SourceIndicator } from "./SourceIndicator";
 
-const kinds = [["official", "Official source"], ["verified", "Verified"], ["updated", "Updated 3 May"], ["ai-summary", "AI summary"]] as const;
+const kinds = [["official", "Official source"], ["verified", "Verified"], ["updated", "Updated 3 May"], ["ai-summary", "AI summary"], ["outdated", "Check again"], ["not-verified", "Not verified"]] as const;
 const meta = {
   title: "Components/SourceIndicator",
   component: SourceIndicator,

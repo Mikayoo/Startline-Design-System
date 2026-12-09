@@ -388,8 +388,8 @@
     },
     {
       "name": "Badge",
-      "summary": "Badge — short, read-only status label (Neutral, Info, Success, Warning, Error) with an optional dot",
-      "description": "Badge — short, read-only status label (Neutral, Info, Success, Warning, Error) with an optional dot. Always pair colour with a meaningful word. Use Chip for filters, Source indicator for provenance.",
+      "summary": "Badge — short, read-only label: a status (Neutral, Info, Success, Warning, Error) or a tag (Brand, Surface), with an optional dot or leading icon",
+      "description": "Badge — short, read-only label: a status (Neutral, Info, Success, Warning, Error) or a tag (Brand, Surface), with an optional dot or leading icon. Always pair colour with a meaningful word. Not interactive: use Chip for filters, Button for actions, Source indicator for provenance.",
       "import": "import { Badge } from \"@startline/ui\"",
       "source": "src/components/badge/Badge.tsx",
       "figma": {
@@ -399,17 +399,19 @@
       "props": [
         {
           "name": "status",
-          "type": "\"info\" | \"neutral\" | \"success\" | \"warning\" | \"error\"",
+          "type": "\"info\" | \"neutral\" | \"brand\" | \"surface\" | \"success\" | \"warning\" | \"error\"",
           "required": false,
           "values": [
             "info",
             "neutral",
+            "brand",
+            "surface",
             "success",
             "warning",
             "error"
           ],
           "default": "neutral",
-          "description": "Figma `Status`."
+          "description": "Figma `Status`. `brand` tags a topic or format (In person, Phone & online); `surface` sits on a tinted or brand card. The others are statuses."
         },
         {
           "name": "size",
@@ -426,11 +428,17 @@
           "name": "dot",
           "type": "boolean",
           "required": false,
-          "default": "true",
+          "default": "true, or false when `icon` is set",
           "description": "Figma `Show dot`."
+        },
+        {
+          "name": "icon",
+          "type": "IconName",
+          "required": false,
+          "description": "Figma `Show icon` + `Icon`: a leading Startline icon (decorative)."
         }
       ],
-      "example": "<Badge status=\"success\">Approved</Badge>"
+      "example": "<Badge status=\"brand\" icon=\"call\">Phone & online</Badge>"
     },
     {
       "name": "Chip",
@@ -488,16 +496,18 @@
       "props": [
         {
           "name": "kind",
-          "type": "\"official\" | \"verified\" | \"updated\" | \"ai-summary\"",
+          "type": "\"official\" | \"verified\" | \"updated\" | \"ai-summary\" | \"outdated\" | \"not-verified\"",
           "required": false,
           "values": [
             "official",
             "verified",
             "updated",
-            "ai-summary"
+            "ai-summary",
+            "outdated",
+            "not-verified"
           ],
           "default": "official",
-          "description": "Figma `Kind` — where the information comes from: `official` (government or the service itself), `verified` (checked by Startline), `updated` (last-updated date), `ai-summary` (written by AI — always show this on AI text)."
+          "description": "Figma `Kind` — where the information comes from: `official` (government or the service itself), `verified` (checked by Startline), `updated` (last-updated date), `ai-summary` (written by AI — always show this on AI text), `outdated` (the source is past its check date), `not-verified` (no checked source was found — say so in the answer and point to a person)."
         },
         {
           "name": "size",
@@ -940,8 +950,8 @@
     },
     {
       "name": "AIAssistantPanel",
-      "summary": "AI Assistant Panel — one step of an AI conversation",
-      "description": "AI Assistant Panel — one step of an AI conversation. Separates AI guidance from source evidence and human support. Rules: always label AI text with `<SourceIndicator kind=\"ai-summary\">`, always show the sources it used, and offer human help (`escalation`) when the answer depends on legal, immigration or eligibility decisions. Never present AI text as official.",
+      "summary": "AI Assistant Panel — one step of an AI conversation in Ask Startline",
+      "description": "AI Assistant Panel — one step of an AI conversation in Ask Startline. Separates AI guidance from source evidence and human support. Rules: an `answer` always carries a SourceIndicator (AI summary by default), always shows the sources it used, and `escalation` is used when the answer depends on legal, immigration or eligibility decisions. Never present AI text as official.",
       "import": "import { AIAssistantPanel } from \"@startline/ui\"",
       "source": "src/components/ai-assistant-panel/AIAssistantPanel.tsx",
       "figma": {
@@ -959,26 +969,26 @@
             "escalation"
           ],
           "default": "entry",
-          "description": "Figma `State`: - `entry` — invite a question (highlighted): heading, intro, suggested questions, Ask action. - `answer` — AI answer: the question, an \"AI summary\" SourceIndicator, the answer, sources, actions. - `escalation` — hand-off to a human when a decision depends on the person's situation."
+          "description": "Figma `State`: - `entry` — invite a question at the top of Ask: a deep brand card with heading and intro. - `answer` — an AI answer bubble: header with the `source` indicator, the answer, its sources, one main action, a footnote on limits and feedback. - `escalation` — hand-off to a person when a decision depends on the person's situation."
         },
         {
           "name": "title",
           "type": "string",
           "required": false,
-          "default": "Ask Startline",
-          "description": "Header title."
+          "default": "\"Startline\" for answer, \"Ask Startline\" otherwise",
+          "description": "Accessible name; in `answer` it is also the visible header label."
         },
         {
-          "name": "subtitle",
-          "type": "string",
+          "name": "source",
+          "type": "ReactNode",
           "required": false,
-          "description": "Header subtitle, e.g. \"AI navigation assistant\", \"Answer with sources\", \"When confirmation matters\"."
+          "description": "`answer` only: provenance shown in the header. Defaults to `<SourceIndicator kind=\"ai-summary\">` labelled \"AI summary\" — pass a translated one, or `kind=\"not-verified\"` when no checked source was found."
         },
         {
           "name": "footnote",
           "type": "string",
           "required": false,
-          "description": "Small print at the bottom, e.g. \"The linked source remains authoritative.\""
+          "description": "Figma `Footnote` (+ `Show footnote`): limits of the answer, e.g. \"General information, not legal advice.\""
         },
         {
           "name": "children",
@@ -987,7 +997,7 @@
           "description": "Panel content — compose it from Startline components (see stories)."
         }
       ],
-      "example": "<AIAssistantPanel state=\"answer\" subtitle=\"Answer with sources\" footnote=\"The linked source remains authoritative.\">\n  <AIAssistantQuestion>I just arrived in Ontario. What should I do first?</AIAssistantQuestion>\n  <SourceIndicator kind=\"ai-summary\">AI summary · sources shown</SourceIndicator>\n  <p className=\"text-body text-text-primary\">…</p>\n</AIAssistantPanel>"
+      "example": "<AIAssistantPanel state=\"answer\" footnote=\"General information, not legal advice.\">\n  <p className=\"text-body\">211 Ontario can help you find community services…</p>\n  <PillButton asChild arrow><a href={url}>Open 211 Ontario</a></PillButton>\n</AIAssistantPanel>"
     },
     {
       "name": "AIAssistantQuestion",
@@ -1347,6 +1357,182 @@
         }
       ],
       "example": "<PriorityTile icon=\"home\" label=\"Housing\" selected={p.housing} onSelectedChange={(v) => set(\"housing\", v)} />"
+    },
+    {
+      "name": "Note",
+      "summary": "Note — short supporting information with an icon: a privacy reassurance, a caution, an urgent pointer",
+      "description": "Note — short supporting information with an icon: a privacy reassurance, a caution, an urgent pointer. Not interactive and not a task (use Task card or Guidance card for those). The body is the children (Figma `Body`). Colour is never the only signal: the title or body says what it is.",
+      "import": "import { Note } from \"@startline/ui\"",
+      "source": "src/components/note/Note.tsx",
+      "figma": {
+        "url": "https://www.figma.com/design/TiHKqEUApUi1FNNtRGzAC7/Startline?node-id=1027-7242",
+        "nodeId": "1027:7242"
+      },
+      "props": [
+        {
+          "name": "tone",
+          "type": "\"neutral\" | \"brand\" | \"warning\" | \"error\"",
+          "required": false,
+          "values": [
+            "neutral",
+            "brand",
+            "warning",
+            "error"
+          ],
+          "default": "neutral",
+          "description": "Figma `Tone`, chosen by meaning: `neutral` context, `brand` privacy or reassurance, `warning` something to confirm, `error` urgent safety."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "description": "Figma `Title` (+ `Show title`): a short lead-in, e.g. \"Keep the original.\""
+        },
+        {
+          "name": "icon",
+          "type": "IconName",
+          "required": false,
+          "description": "Figma `Icon`. Decorative. Defaults per tone (info, lock, info, call)."
+        }
+      ],
+      "example": "<Note tone=\"warning\" title=\"Startline hasn't booked this.\">Check the date and place against the original.</Note>"
+    },
+    {
+      "name": "GlassChip",
+      "summary": "Glass chip — a small label on a photo or brand surface (location, step, saved status)",
+      "description": "Glass chip — a small label on a photo or brand surface (location, step, saved status). Not interactive. Text stays `Text/On Media` in every theme; the label is the children (Figma `Label`).",
+      "import": "import { GlassChip } from \"@startline/ui\"",
+      "source": "src/components/glass-chip/GlassChip.tsx",
+      "figma": {
+        "url": "https://www.figma.com/design/TiHKqEUApUi1FNNtRGzAC7/Startline?node-id=1027-7573",
+        "nodeId": "1027:7573"
+      },
+      "props": [
+        {
+          "name": "tone",
+          "type": "\"light\" | \"dark\"",
+          "required": false,
+          "values": [
+            "light",
+            "dark"
+          ],
+          "default": "dark",
+          "description": "Figma `Tone`: `dark` over light or busy photos, `light` over dark ones."
+        },
+        {
+          "name": "icon",
+          "type": "IconName",
+          "required": false,
+          "description": "Figma `Show icon` + `Icon`. Decorative."
+        }
+      ],
+      "example": "<GlassChip icon=\"pin\">Kitchener</GlassChip>"
+    },
+    {
+      "name": "IconTile",
+      "summary": "Icon tile — a Startline icon on a tinted square or circle, leading a row, card or note",
+      "description": "Icon tile — a Startline icon on a tinted square or circle, leading a row, card or note. Decorative: label the row, not the tile. Not a button (use IconButton for actions).",
+      "import": "import { IconTile } from \"@startline/ui\"",
+      "source": "src/components/icon-tile/IconTile.tsx",
+      "figma": {
+        "url": "https://www.figma.com/design/TiHKqEUApUi1FNNtRGzAC7/Startline?node-id=1022-5873",
+        "nodeId": "1022:5873"
+      },
+      "props": [
+        {
+          "name": "icon",
+          "type": "IconName",
+          "required": true,
+          "description": "Figma nested Icon `Name`."
+        },
+        {
+          "name": "size",
+          "type": "\"md\" | \"lg\" | \"sm\"",
+          "required": false,
+          "values": [
+            "md",
+            "lg",
+            "sm"
+          ],
+          "default": "md",
+          "description": "Figma `Size`: lg 44, md 40, sm 32."
+        },
+        {
+          "name": "shape",
+          "type": "\"circle\" | \"rounded\"",
+          "required": false,
+          "values": [
+            "circle",
+            "rounded"
+          ],
+          "default": "rounded",
+          "description": "Figma `Shape`."
+        },
+        {
+          "name": "tone",
+          "type": "\"primary\" | \"neutral\" | \"brand\" | \"surface\" | \"warning\"",
+          "required": false,
+          "values": [
+            "primary",
+            "neutral",
+            "brand",
+            "surface",
+            "warning"
+          ],
+          "default": "brand",
+          "description": "Figma `Tone`: `brand` default, `neutral`, `surface` on tinted cards, `primary` filled (one per view), `warning`."
+        }
+      ],
+      "example": "<IconTile icon=\"globe\" />"
+    },
+    {
+      "name": "SegmentedControl",
+      "summary": "Segmented control — switch between 2–4 views of the same content (My Path: Now, Soon, Later; Profile: Details, Priorities, Household, Privacy)",
+      "description": "Segmented control — switch between 2–4 views of the same content (My Path: Now, Soon, Later; Profile: Details, Priorities, Household, Privacy). A tab list: arrow keys move between segments, Home/End jump to the ends, and the order follows reading direction (RTL-safe). Not for moving between screens: use BottomNavigation.",
+      "import": "import { SegmentedControl } from \"@startline/ui\"",
+      "source": "src/components/segmented-control/SegmentedControl.tsx",
+      "figma": {
+        "url": "https://www.figma.com/design/TiHKqEUApUi1FNNtRGzAC7/Startline?node-id=1022-5706",
+        "nodeId": "1022:5706"
+      },
+      "props": [
+        {
+          "name": "options",
+          "type": "SegmentedControlOption[]",
+          "required": true,
+          "description": "2–4 views of the same content (Figma `Options`)."
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": true,
+          "description": "The selected option's value. Exactly one is selected."
+        },
+        {
+          "name": "onValueChange",
+          "type": "((value: string) => void)",
+          "required": false,
+          "description": "Called with the new value when the user picks a segment."
+        },
+        {
+          "name": "size",
+          "type": "\"md\" | \"sm\"",
+          "required": false,
+          "values": [
+            "md",
+            "sm"
+          ],
+          "default": "md",
+          "description": "Figma `Size`: md 44 px (view switches like Now / Soon / Later), sm 40 px (profile tabs)."
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": true,
+          "description": "Accessible name for the group, e.g. \"Plan timeframe\"."
+        }
+      ],
+      "example": "<SegmentedControl aria-label=\"Plan timeframe\" value=\"now\" onValueChange={setView}\noptions={[{ value: \"now\", label: \"Now\" }, { value: \"soon\", label: \"Soon\" }, { value: \"later\", label: \"Later\" }]} />"
     },
     {
       "name": "CardHeader",

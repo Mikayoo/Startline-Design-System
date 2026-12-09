@@ -10,6 +10,14 @@ describe("SourceIndicator", () => {
     expect(container.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
   });
 
+  it.each([
+    ["outdated", "bg-background-subtle"],
+    ["not-verified", "bg-status-warning-subtle"],
+  ] as const)("%s uses its token and keeps the label", (kind, cls) => {
+    render(<SourceIndicator kind={kind}>Label</SourceIndicator>);
+    expect(screen.getByText("Label").className).toContain(cls);
+  });
+
   it("has no accessibility violations", async () => {
     const { container } = render(<SourceIndicator kind="updated">Updated 3 May</SourceIndicator>);
     expect(await axeViolations(container)).toEqual([]);

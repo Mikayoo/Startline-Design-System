@@ -5,7 +5,7 @@ import figma from "figma";
 const instance = figma.selectedInstance;
 
 const label = instance.getString("Label");
-const kind = instance.getEnum("Kind", { Official: "official", Verified: "verified", Updated: "updated", "AI Summary": "ai-summary" });
+const kind = instance.getEnum("Kind", { Official: "official", Verified: "verified", Updated: "updated", "AI Summary": "ai-summary", Outdated: "outdated", "Not verified": "not-verified" });
 const size = instance.getEnum("Size", { SM: "sm", MD: "md" });
 
 export default {

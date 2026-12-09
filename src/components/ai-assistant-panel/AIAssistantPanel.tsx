@@ -2,14 +2,14 @@ import * as React from "react";
 import { cva } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 import { Chip } from "../chip";
-import { Icon } from "../icon";
+import { SourceIndicator } from "../source-indicator";
 
-const panelVariants = cva("flex w-full flex-col gap-4.5 rounded-xl border p-6", {
+const panelVariants = cva("flex w-full flex-col gap-3", {
   variants: {
     state: {
-      entry: "border-border-brand bg-background-brand-subtle shadow-200",
-      answer: "border-border-default bg-surface-primary shadow-100",
-      escalation: "border-border-default bg-surface-primary shadow-100",
+      entry: "rounded-2xl bg-linear-to-br from-surface-brand-deep-start to-surface-brand-deep-end p-5 text-text-on-media",
+      answer: "rounded-xl rounded-ss-sm border border-border-subtle bg-surface-primary p-4 text-text-primary",
+      escalation: "rounded-xl rounded-ss-sm border border-border-subtle bg-surface-primary p-4 text-text-primary",
     },
   },
   defaultVariants: { state: "entry" },
@@ -18,55 +18,68 @@ const panelVariants = cva("flex w-full flex-col gap-4.5 rounded-xl border p-6", 
 export interface AIAssistantPanelProps extends Omit<React.HTMLAttributes<HTMLElement>, "title"> {
   /**
    * Figma `State`:
-   * - `entry` — invite a question (highlighted): heading, intro, suggested questions, Ask action.
-   * - `answer` — AI answer: the question, an "AI summary" SourceIndicator, the answer, sources, actions.
-   * - `escalation` — hand-off to a human when a decision depends on the person's situation.
+   * - `entry` — invite a question at the top of Ask: a deep brand card with heading and intro.
+   * - `answer` — an AI answer bubble: header with the `source` indicator, the answer, its sources,
+   *   one main action, a footnote on limits and feedback.
+   * - `escalation` — hand-off to a person when a decision depends on the person's situation.
    * @default "entry"
    */
   state?: "entry" | "answer" | "escalation";
-  /** Header title. @default "Ask Startline" */
+  /**
+   * Accessible name; in `answer` it is also the visible header label.
+   * @default "Startline" for answer, "Ask Startline" otherwise
+   */
   title?: string;
-  /** Header subtitle, e.g. "AI navigation assistant", "Answer with sources", "When confirmation matters". */
-  subtitle?: string;
-  /** Small print at the bottom, e.g. "The linked source remains authoritative." */
+  /**
+   * `answer` only: provenance shown in the header. Defaults to `<SourceIndicator kind="ai-summary">`
+   * labelled "AI summary" — pass a translated one, or `kind="not-verified"` when no checked source was found.
+   */
+  source?: React.ReactNode;
+  /** Figma `Footnote` (+ `Show footnote`): limits of the answer, e.g. "General information, not legal advice." */
   footnote?: string;
   /** Panel content — compose it from Startline components (see stories). */
   children?: React.ReactNode;
 }
 
 /**
- * AI Assistant Panel — one step of an AI conversation. Separates AI guidance from source evidence
- * and human support. Rules: always label AI text with `<SourceIndicator kind="ai-summary">`, always
- * show the sources it used, and offer human help (`escalation`) when the answer depends on legal,
- * immigration or eligibility decisions. Never present AI text as official.
+ * AI Assistant Panel — one step of an AI conversation in Ask Startline. Separates AI guidance from
+ * source evidence and human support. Rules: an `answer` always carries a SourceIndicator (AI summary by
+ * default), always shows the sources it used, and `escalation` is used when the answer depends on
+ * legal, immigration or eligibility decisions. Never present AI text as official.
  *
  * Figma: Startline / AI Assistant Panel — https://www.figma.com/design/TiHKqEUApUi1FNNtRGzAC7/Startline?node-id=94-2315
  *
  * @example
- * <AIAssistantPanel state="answer" subtitle="Answer with sources" footnote="The linked source remains authoritative.">
- *   <AIAssistantQuestion>I just arrived in Ontario. What should I do first?</AIAssistantQuestion>
- *   <SourceIndicator kind="ai-summary">AI summary · sources shown</SourceIndicator>
- *   <p className="text-body text-text-primary">…</p>
+ * <AIAssistantPanel state="answer" footnote="General information, not legal advice.">
+ *   <p className="text-body">211 Ontario can help you find community services…</p>
+ *   <PillButton asChild arrow><a href={url}>Open 211 Ontario</a></PillButton>
  * </AIAssistantPanel>
  */
 export const AIAssistantPanel = React.forwardRef<HTMLElement, AIAssistantPanelProps>(function AIAssistantPanel(
-  { state, title = "Ask Startline", subtitle, footnote, className, children, ...props },
+  { state = "entry", title, source, footnote, className, children, ...props },
   ref,
 ) {
   const headingId = React.useId();
+  const name = title ?? (state === "answer" ? "Startline" : "Ask Startline");
+  const isAnswer = state === "answer";
   return (
-    <section ref={ref} aria-labelledby={headingId} className={cn(panelVariants({ state }), className)} {...props}>
-      <header className="flex items-center gap-3">
-        <span aria-hidden className="flex size-avatar-md shrink-0 items-center justify-center rounded-md bg-action-primary text-text-inverse [&_svg]:size-5">
-          <Icon name="chat" />
-        </span>
-        <span className="flex min-w-0 flex-col gap-0.5">
-          <span id={headingId} className="text-card-title text-text-primary">{title}</span>
-          {subtitle ? <span className="text-body text-text-secondary">{subtitle}</span> : null}
-        </span>
-      </header>
+    <section
+      ref={ref}
+      aria-labelledby={isAnswer ? headingId : undefined}
+      aria-label={isAnswer ? undefined : name}
+      className={cn(panelVariants({ state }), className)}
+      {...props}
+    >
+      {isAnswer ? (
+        <header className="flex items-center justify-between gap-3">
+          <span id={headingId} className="text-card-title">{name}</span>
+          {source ?? <SourceIndicator kind="ai-summary">AI summary</SourceIndicator>}
+        </header>
+      ) : null}
       {children}
-      {footnote ? <p className="text-caption text-text-secondary">{footnote}</p> : null}
+      {footnote ? (
+        <p className={cn("text-caption", state === "entry" ? "text-text-on-media-subtle" : "text-text-primary")}>{footnote}</p>
+      ) : null}
     </section>
   );
 });

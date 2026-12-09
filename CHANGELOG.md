@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+- New `Note` (Figma `Startline / Note`): icon + optional title + body in Neutral, Brand, Warning or Error tone. 30 one-off note
+  frames on the app and onboarding screens now use it
+- New `GlassChip` (Figma `Startline / Glass chip`): label on photos and brand surfaces, Dark or Light. 19 one-off frames now use it
+- New `IconTile` (Figma `Startline / Icon tile`): 3 sizes × 2 shapes × 5 tones. All 220 icon tiles in the Figma screens are instances
+- New `SegmentedControl` (Figma `Startline / Segmented control`): a tab list with arrow-key, Home/End and RTL-aware navigation
+- `Badge`: new `brand` and `surface` tones and an optional leading `icon`; the dot hides when an icon is set. 34 tag-style
+  chips in Figma now use Badge instead of one-off frames
+- `SourceIndicator`: new `outdated` and `not-verified` kinds (already in Figma); the AI summary icon is now the sparkle, as in Figma
+- **Breaking:** `AIAssistantPanel` rebuilt from the v3.1 Ask screens. `entry` is the deep brand card, `answer` is a chat bubble
+  whose header always shows provenance (`source`, AI summary by default), `escalation` points to a person. `subtitle` is removed.
+  Figma: the panel's variants were replaced (they had no uses) and the Ask screens 14, 15, 16 and 51 now use it; screen 15
+  gained the AI summary label it was missing
 - Body text is now 16/24 (was 14/20), matching Figma `Startline / Body`, so second-language readers can read comfortably
 - Font sizes and line heights are emitted in rem, so text follows the reader's own browser or OS text-size setting
 - Contrast fixes synced from Figma (Dec 8): `Text/Error` → Red/700, `Text/Success` → Green/800, `Text/Warning` → Amber/900 (was 3.1:1),

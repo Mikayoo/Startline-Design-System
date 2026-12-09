@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Badge } from "./Badge";
 
-const statuses = ["neutral", "info", "success", "warning", "error"] as const;
+const statuses = ["neutral", "info", "brand", "surface", "success", "warning", "error"] as const;
 const meta = {
   title: "Components/Badge",
   component: Badge,
@@ -16,11 +16,13 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 export const Success: Story = { args: { status: "success", children: "Approved" } };
 export const Error: Story = { args: { status: "error", children: "Action needed" } };
+/** Tag with a leading icon, as on service cards. */
+export const WithIcon: Story = { args: { status: "brand", icon: "call", children: "Phone & online" } };
 
 /** Same grid as Figma: Status × Size. */
 export const AllVariants: Story = {
   render: () => (
-    <div className="flex flex-col gap-4 bg-surface-primary p-8">
+    <div className="flex flex-col gap-4 bg-surface-warm p-8">
       {(["sm", "md"] as const).map((size) => (
         <div key={size} className="flex flex-wrap gap-3">
           {statuses.map((s) => (
@@ -28,6 +30,11 @@ export const AllVariants: Story = {
           ))}
         </div>
       ))}
+      <div className="flex flex-wrap gap-3">
+        {statuses.map((s) => (
+          <Badge key={s} status={s} icon="calendar">Sat 31 Oct</Badge>
+        ))}
+      </div>
     </div>
   ),
 };

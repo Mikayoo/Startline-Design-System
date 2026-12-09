@@ -5,39 +5,34 @@ import figma from "figma";
 const instance = figma.selectedInstance;
 
 const state = instance.getEnum("State", { Entry: "entry", Answer: "answer", Escalation: "escalation" });
+const title = instance.getString("Title");
+const body = instance.getString("Body");
+const footnote = instance.getBoolean("Show footnote") ? instance.getString("Footnote") : null;
 
-const entry = figma.code`<AIAssistantPanel state="entry" subtitle="AI navigation assistant" footnote="Trusted sources stay visible in the answer.">
-  <h2 className="text-screen-heading text-text-primary">What can I help you understand?</h2>
-  <p className="text-body text-text-secondary">Ask in your own words…</p>
-  <AIAssistantSuggestions suggestions={suggestions} onSelect={ask} />
-  <AskStartlineAction onClick={openComposer} />
+let notVerified = false;
+const indicator = instance.findInstance("Startline / Trust / Source Indicator");
+if (indicator && indicator.type === "INSTANCE") notVerified = indicator.getPropertyValue("Kind") === "Not verified";
+
+const entry = figma.code`<AIAssistantPanel state="entry">
+  <h2 className="text-screen-heading">${title}</h2>
+  <p className="text-body text-text-on-media-subtle">${body}</p>
 </AIAssistantPanel>`;
 
-const answer = figma.code`<AIAssistantPanel state="answer" subtitle="Answer with sources" footnote="Startline organizes the guidance; the linked source remains authoritative.">
-  <AIAssistantQuestion>{question}</AIAssistantQuestion>
-  <SourceIndicator kind="ai-summary">AI summary · sources shown</SourceIndicator>
-  <p className="text-body text-text-primary">{answer}</p>
-  <div className="flex gap-2">
-    <SourceIndicator kind="official">Official source</SourceIndicator>
-    <SourceIndicator kind="updated">Updated Aug 2026</SourceIndicator>
-  </div>
-  <Button asChild><a href={sourceUrl}>Open official source</a></Button>
-  <AskStartlineAction format="contextual">Ask a follow-up</AskStartlineAction>
+const answer = figma.code`<AIAssistantPanel state="answer"${notVerified ? ` source={<SourceIndicator kind="not-verified">Not verified</SourceIndicator>}` : ""}${footnote ? ` footnote="${footnote}"` : ""}>
+  <p className="text-body">${body}</p>
+  <PillButton asChild arrow><a href={sourceUrl}>{actionLabel}</a></PillButton>
 </AIAssistantPanel>`;
 
-const escalation = figma.code`<AIAssistantPanel state="escalation" subtitle="When confirmation matters" footnote="AI can continue explaining while you decide who to contact.">
+const escalation = figma.code`<AIAssistantPanel state="escalation">
   <Badge status="warning">Human help recommended</Badge>
-  <h2 className="text-screen-heading text-text-primary">This depends on your specific situation.</h2>
-  <p className="text-body text-text-secondary">…</p>
-  <Button onClick={findHelp}>Find official help</Button>
-  <Button variant="secondary" onClick={showGuidance}>Show official guidance</Button>
+  <h2 className="text-section-title">${title}</h2>
+  <p className="text-body text-text-secondary">${body}</p>
+  <PillButton arrow onClick={findHelp}>{actionLabel}</PillButton>
 </AIAssistantPanel>`;
 
 export default {
   example: state === "answer" ? answer : state === "escalation" ? escalation : entry,
-  imports: [
-    'import { AIAssistantPanel, AIAssistantQuestion, AIAssistantSuggestions, AskStartlineAction, Badge, Button, SourceIndicator } from "@startline/ui"',
-  ],
+  imports: ['import { AIAssistantPanel, Badge, PillButton, SourceIndicator } from "@startline/ui"'],
   id: "ai-assistant-panel",
   metadata: { nestable: false },
 };

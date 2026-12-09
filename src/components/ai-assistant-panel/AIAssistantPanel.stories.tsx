@@ -1,67 +1,66 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { AskStartlineAction } from "../ask-startline-action";
 import { Badge } from "../badge";
-import { Button } from "../button";
+import { PillButton } from "../pill-button";
 import { SourceIndicator } from "../source-indicator";
-import { AIAssistantPanel, AIAssistantQuestion, AIAssistantSuggestions } from "./AIAssistantPanel";
+import { AIAssistantPanel, AIAssistantSuggestions } from "./AIAssistantPanel";
 
 const meta = {
   title: "Patterns/AIAssistantPanel",
   component: AIAssistantPanel,
   tags: ["autodocs"],
   parameters: { layout: "padded", design: { type: "figma", url: "https://www.figma.com/design/TiHKqEUApUi1FNNtRGzAC7/Startline?node-id=94-2315" } },
-  decorators: [(Story) => <div className="w-110 bg-surface-warm p-4"><Story /></div>],
+  decorators: [(Story) => <div className="max-w-sm bg-surface-warm p-4"><Story /></div>],
 } satisfies Meta<typeof AIAssistantPanel>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Entry: Story = {
   render: () => (
-    <AIAssistantPanel state="entry" subtitle="AI navigation assistant" footnote="Trusted sources stay visible in the answer.">
-      <h2 className="text-screen-heading text-text-primary">What can I help you understand?</h2>
-      <p className="text-body text-text-secondary">
-        Ask in your own words. Startline will explain the information, show where it comes from, and help you find the next useful step.
-      </p>
-      <AIAssistantSuggestions suggestions={["What should I do first?", "What benefits may apply to me?", "Help me understand this document"]} />
-      <AskStartlineAction className="self-start" />
+    <AIAssistantPanel state="entry">
+      <h2 className="text-screen-heading">What can I help you understand?</h2>
+      <p className="text-body text-text-on-media-subtle">Ask in your own words. Every answer shows where it came from.</p>
     </AIAssistantPanel>
   ),
 };
 
 export const Answer: Story = {
   render: () => (
-    <AIAssistantPanel state="answer" subtitle="Answer with sources" footnote="Startline organizes the guidance; the linked source remains authoritative.">
-      <AIAssistantQuestion>I just arrived in Ontario. What should I do first?</AIAssistantQuestion>
-      <SourceIndicator kind="ai-summary">AI summary · sources shown</SourceIndicator>
-      <p className="text-body text-text-primary">
-        A useful first step is to make sure your core identity and work documents are in place. If you plan to work, applying for a Social
-        Insurance Number is usually one of the first tasks. Your exact next steps can change based on your immigration status, family, and province.
+    <AIAssistantPanel state="answer" footnote="General information, not legal advice. Always confirm with the provider.">
+      <p className="text-body">
+        211 Ontario can help you find community services for housing and everyday needs. Ask the provider about eligibility and
+        availability. For legal questions about your claim, contact a qualified legal service.
       </p>
-      <div className="flex flex-col gap-1">
-        <p className="text-label text-text-brand">Why this matters</p>
-        <p className="text-body text-text-secondary">It helps unlock employment and connects to several other settlement tasks.</p>
-      </div>
       <div className="flex flex-wrap gap-2">
-        <SourceIndicator kind="official">Official source</SourceIndicator>
-        <SourceIndicator kind="updated">Updated Aug 2026</SourceIndicator>
+        <Badge status="neutral" icon="external">211ontario.ca</Badge>
+        <Badge status="neutral" dot={false}>Provider website</Badge>
       </div>
-      <Button asChild className="self-start"><a href="#source">Open official source</a></Button>
-      <AskStartlineAction format="contextual" className="self-start">Ask a follow-up</AskStartlineAction>
+      <PillButton asChild arrow><a href="#source">Open 211 Ontario</a></PillButton>
+    </AIAssistantPanel>
+  ),
+};
+
+/** No checked source: say so in the header and point to a person. */
+export const NotVerified: Story = {
+  render: () => (
+    <AIAssistantPanel state="answer" source={<SourceIndicator kind="not-verified">Not verified</SourceIndicator>} footnote="I couldn't find a checked source for this. A settlement worker can confirm it and help you search.">
+      <p className="text-body">Many newcomers find rentals through settlement agency housing lists and local newcomer groups.</p>
+      <PillButton arrow>Find a settlement worker</PillButton>
     </AIAssistantPanel>
   ),
 };
 
 export const Escalation: Story = {
   render: () => (
-    <AIAssistantPanel state="escalation" subtitle="When confirmation matters" footnote="AI can continue explaining while you decide who to contact.">
+    <AIAssistantPanel state="escalation">
       <Badge status="warning">Human help recommended</Badge>
-      <h2 className="text-screen-heading text-text-primary">This depends on your specific situation.</h2>
-      <p className="text-body text-text-secondary">
-        I can explain the official information, but I should not decide how immigration rules, legal requirements, or individual eligibility
-        apply to you. A settlement worker, government service, or qualified professional can confirm your case.
-      </p>
-      <Button className="self-start">Find official help</Button>
-      <Button variant="secondary" className="self-start">Show official guidance</Button>
+      <h2 className="text-section-title">This needs someone who knows your case</h2>
+      <p className="text-body text-text-secondary">I can't give legal advice or predict a decision. A qualified legal service can look at your situation.</p>
+      <PillButton arrow>View Legal Aid Ontario</PillButton>
     </AIAssistantPanel>
   ),
+};
+
+/** Entry-panel suggestions (used below the entry card on Ask). */
+export const Suggestions: Story = {
+  render: () => <AIAssistantSuggestions suggestions={["What should I do first?", "What benefits may apply to me?", "Help me understand a letter"]} />,
 };

@@ -7,6 +7,8 @@ describe("Badge", () => {
   it.each([
     ["neutral", "bg-background-subtle"],
     ["info", "bg-status-info-subtle"],
+    ["brand", "bg-background-brand-subtle"],
+    ["surface", "bg-surface-primary"],
     ["success", "bg-status-success-subtle"],
     ["warning", "bg-status-warning-subtle"],
     ["error", "bg-status-error-subtle"],
@@ -20,6 +22,14 @@ describe("Badge", () => {
     expect(container.querySelector("[aria-hidden]")).toBeInTheDocument();
     rerender(<Badge dot={false}>Label</Badge>);
     expect(container.querySelector("[aria-hidden]")).not.toBeInTheDocument();
+  });
+
+  it("shows a decorative leading icon instead of the dot", () => {
+    const { container } = render(<Badge status="brand" icon="call">Phone & online</Badge>);
+    const svgs = container.querySelectorAll("svg[aria-hidden]");
+    expect(svgs).toHaveLength(1);
+    expect(container.querySelectorAll("span[aria-hidden]")).toHaveLength(0);
+    expect(screen.getByText("Phone & online")).toBeInTheDocument();
   });
 
   it("has no accessibility violations", async () => {

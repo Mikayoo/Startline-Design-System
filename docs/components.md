@@ -13,7 +13,7 @@
 - [TextField](#textfield) — Text field — persistent label, editable value and optional helper
 - [Switch](#switch) — Switch — turns a setting on or off immediately, without a Save button
 - [ChoiceCard](#choicecard) — Choice card — a selectable answer with icon tile, title and optional helper, for onboarding questions
-- [Badge](#badge) — Badge — short, read-only status label (Neutral, Info, Success, Warning, Error) with an optional dot
+- [Badge](#badge) — Badge — short, read-only label: a status (Neutral, Info, Success, Warning, Error) or a tag (Brand, Surface), with an optional dot or leading icon
 - [Chip](#chip) — Chip — a selectable filter
 - [SourceIndicator](#sourceindicator) — Source indicator — shows where information comes from, to build trust
 - [TaskCard](#taskcard) — Task card — one next step on the user's path: status tag, title, optional description and meta, and an action
@@ -24,7 +24,7 @@
 - [BackButton](#backbutton) — Back button — Icon button with the back arrow, top-start on detail screens without bottom navigation
 - [BottomNavigation](#bottomnavigation) — Bottom navigation — floating tab bar for the 5 primary destinations (Home, My Path, Ask, Resources, Profile)
 - [AskStartlineAction](#askstartlineaction) — Ask Startline action — opens the AI assistant with the current context
-- [AIAssistantPanel](#aiassistantpanel) — AI Assistant Panel — one step of an AI conversation
+- [AIAssistantPanel](#aiassistantpanel) — AI Assistant Panel — one step of an AI conversation in Ask Startline
 - [AIAssistantQuestion](#aiassistantquestion) — The user's question, quoted inside an `answer` panel (Figma: "You asked" box).
 - [AIAssistantSuggestions](#aiassistantsuggestions) — Suggested questions in an `entry` panel.
 - [PillButton](#pillbutton) — Pill button — the main call to action on a screen (56 px, usually full width at the bottom, or on a photo hero with `variant="on-dark"`)
@@ -34,6 +34,10 @@
 - [SelectField](#selectfield) — Select field — a tappable field showing a small label and the chosen value (Figma `Value`); opens the device's native list of options (best on phones and with screen readers)
 - [ToggleRow](#togglerow) — Toggle row — a labelled Switch in a list (reminders, privacy, offline)
 - [PriorityTile](#prioritytile) — Priority tile — square selectable tile (icon + label) for picking goals or priorities, in a 2-column grid
+- [Note](#note) — Note — short supporting information with an icon: a privacy reassurance, a caution, an urgent pointer
+- [GlassChip](#glasschip) — Glass chip — a small label on a photo or brand surface (location, step, saved status)
+- [IconTile](#icontile) — Icon tile — a Startline icon on a tinted square or circle, leading a row, card or note
+- [SegmentedControl](#segmentedcontrol) — Segmented control — switch between 2–4 views of the same content (My Path: Now, Soon, Later; Profile: Details, Priorities, Household, Privacy)
 - [CardHeader](#cardheader) — Card header — icon tile, title and optional detail line at the top of an information card ("When you call 211").
 - [EventCard](#eventcard) — Event card — thumbnail, date tag, title and place, for "Near you" and community lists.
 - [HeroCard](#herocard) — Hero card — the user's next step on a photo: glass tag, white title, step progress and an on-dark Pill button
@@ -283,8 +287,9 @@ Also accepts the standard HTML attributes of its root element (`className`, `id`
 
 ## Badge
 
-Badge — short, read-only status label (Neutral, Info, Success, Warning, Error) with an optional
-dot. Always pair colour with a meaningful word. Use Chip for filters, Source indicator for provenance.
+Badge — short, read-only label: a status (Neutral, Info, Success, Warning, Error) or a tag
+(Brand, Surface), with an optional dot or leading icon. Always pair colour with a meaningful word.
+Not interactive: use Chip for filters, Button for actions, Source indicator for provenance.
 
 Figma: Startline / Badge — https://www.figma.com/design/TiHKqEUApUi1FNNtRGzAC7/Startline?node-id=94-1930
 
@@ -292,14 +297,15 @@ Source: `src/components/badge/Badge.tsx`
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `status` | `"info" \| "neutral" \| "success" \| "warning" \| "error"` | `neutral` | Figma `Status`. |
+| `status` | `"info" \| "neutral" \| "brand" \| "surface" \| "success" \| "warning" \| "error"` | `neutral` | Figma `Status`. `brand` tags a topic or format (In person, Phone & online); `surface` sits on a tinted or brand card. The others are statuses. |
 | `size` | `"md" \| "sm"` | `sm` | Figma `Size`: sm 24 px, md 32 px. |
-| `dot` | `boolean` | `true` | Figma `Show dot`. |
+| `dot` | `boolean` | `true, or false when `icon` is set` | Figma `Show dot`. |
+| `icon` | `IconName` |  | Figma `Show icon` + `Icon`: a leading Startline icon (decorative). |
 
 Also accepts the standard HTML attributes of its root element (`className`, `id`, `aria-*`, events…).
 
 ```tsx
-<Badge status="success">Approved</Badge>
+<Badge status="brand" icon="call">Phone & online</Badge>
 ```
 
 ---
@@ -339,7 +345,7 @@ Source: `src/components/source-indicator/SourceIndicator.tsx`
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `kind` | `"official" \| "verified" \| "updated" \| "ai-summary"` | `official` | Figma `Kind` — where the information comes from: `official` (government or the service itself), `verified` (checked by Startline), `updated` (last-updated date), `ai-summary` (written by AI — always show this on AI text). |
+| `kind` | `"official" \| "verified" \| "updated" \| "ai-summary" \| "outdated" \| "not-verified"` | `official` | Figma `Kind` — where the information comes from: `official` (government or the service itself), `verified` (checked by Startline), `updated` (last-updated date), `ai-summary` (written by AI — always show this on AI text), `outdated` (the source is past its check date), `not-verified` (no checked source was found — say so in the answer and point to a person). |
 | `size` | `"md" \| "sm"` | `sm` | Figma `Size`: sm 24 px, md 32 px. |
 
 Also accepts the standard HTML attributes of its root element (`className`, `id`, `aria-*`, events…).
@@ -560,10 +566,10 @@ Also accepts the standard HTML attributes of its root element (`className`, `id`
 
 ## AIAssistantPanel
 
-AI Assistant Panel — one step of an AI conversation. Separates AI guidance from source evidence
-and human support. Rules: always label AI text with `<SourceIndicator kind="ai-summary">`, always
-show the sources it used, and offer human help (`escalation`) when the answer depends on legal,
-immigration or eligibility decisions. Never present AI text as official.
+AI Assistant Panel — one step of an AI conversation in Ask Startline. Separates AI guidance from
+source evidence and human support. Rules: an `answer` always carries a SourceIndicator (AI summary by
+default), always shows the sources it used, and `escalation` is used when the answer depends on
+legal, immigration or eligibility decisions. Never present AI text as official.
 
 Figma: Startline / AI Assistant Panel — https://www.figma.com/design/TiHKqEUApUi1FNNtRGzAC7/Startline?node-id=94-2315
 
@@ -571,19 +577,18 @@ Source: `src/components/ai-assistant-panel/AIAssistantPanel.tsx`
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `state` | `"entry" \| "answer" \| "escalation"` | `entry` | Figma `State`: - `entry` — invite a question (highlighted): heading, intro, suggested questions, Ask action. - `answer` — AI answer: the question, an "AI summary" SourceIndicator, the answer, sources, actions. - `escalation` — hand-off to a human when a decision depends on the person's situation. |
-| `title` | `string` | `Ask Startline` | Header title. |
-| `subtitle` | `string` |  | Header subtitle, e.g. "AI navigation assistant", "Answer with sources", "When confirmation matters". |
-| `footnote` | `string` |  | Small print at the bottom, e.g. "The linked source remains authoritative." |
+| `state` | `"entry" \| "answer" \| "escalation"` | `entry` | Figma `State`: - `entry` — invite a question at the top of Ask: a deep brand card with heading and intro. - `answer` — an AI answer bubble: header with the `source` indicator, the answer, its sources, one main action, a footnote on limits and feedback. - `escalation` — hand-off to a person when a decision depends on the person's situation. |
+| `title` | `string` | `"Startline" for answer, "Ask Startline" otherwise` | Accessible name; in `answer` it is also the visible header label. |
+| `source` | `ReactNode` |  | `answer` only: provenance shown in the header. Defaults to `<SourceIndicator kind="ai-summary">` labelled "AI summary" — pass a translated one, or `kind="not-verified"` when no checked source was found. |
+| `footnote` | `string` |  | Figma `Footnote` (+ `Show footnote`): limits of the answer, e.g. "General information, not legal advice." |
 | `children` | `ReactNode` |  | Panel content — compose it from Startline components (see stories). |
 
 Also accepts the standard HTML attributes of its root element (`className`, `id`, `aria-*`, events…).
 
 ```tsx
-<AIAssistantPanel state="answer" subtitle="Answer with sources" footnote="The linked source remains authoritative.">
-  <AIAssistantQuestion>I just arrived in Ontario. What should I do first?</AIAssistantQuestion>
-  <SourceIndicator kind="ai-summary">AI summary · sources shown</SourceIndicator>
-  <p className="text-body text-text-primary">…</p>
+<AIAssistantPanel state="answer" footnote="General information, not legal advice.">
+  <p className="text-body">211 Ontario can help you find community services…</p>
+  <PillButton asChild arrow><a href={url}>Open 211 Ontario</a></PillButton>
 </AIAssistantPanel>
 ```
 
@@ -792,6 +797,104 @@ Also accepts the standard HTML attributes of its root element (`className`, `id`
 
 ```tsx
 <PriorityTile icon="home" label="Housing" selected={p.housing} onSelectedChange={(v) => set("housing", v)} />
+```
+
+---
+
+## Note
+
+Note — short supporting information with an icon: a privacy reassurance, a caution, an urgent
+pointer. Not interactive and not a task (use Task card or Guidance card for those). The body is
+the children (Figma `Body`). Colour is never the only signal: the title or body says what it is.
+
+Figma: Startline / Note — https://www.figma.com/design/TiHKqEUApUi1FNNtRGzAC7/Startline?node-id=1027-7242
+
+Source: `src/components/note/Note.tsx`
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `tone` | `"neutral" \| "brand" \| "warning" \| "error"` | `neutral` | Figma `Tone`, chosen by meaning: `neutral` context, `brand` privacy or reassurance, `warning` something to confirm, `error` urgent safety. |
+| `title` | `string` |  | Figma `Title` (+ `Show title`): a short lead-in, e.g. "Keep the original." |
+| `icon` | `IconName` |  | Figma `Icon`. Decorative. Defaults per tone (info, lock, info, call). |
+
+Also accepts the standard HTML attributes of its root element (`className`, `id`, `aria-*`, events…).
+
+```tsx
+<Note tone="warning" title="Startline hasn't booked this.">Check the date and place against the original.</Note>
+```
+
+---
+
+## GlassChip
+
+Glass chip — a small label on a photo or brand surface (location, step, saved status). Not
+interactive. Text stays `Text/On Media` in every theme; the label is the children (Figma `Label`).
+
+Figma: Startline / Glass chip — https://www.figma.com/design/TiHKqEUApUi1FNNtRGzAC7/Startline?node-id=1027-7573
+
+Source: `src/components/glass-chip/GlassChip.tsx`
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `tone` | `"light" \| "dark"` | `dark` | Figma `Tone`: `dark` over light or busy photos, `light` over dark ones. |
+| `icon` | `IconName` |  | Figma `Show icon` + `Icon`. Decorative. |
+
+Also accepts the standard HTML attributes of its root element (`className`, `id`, `aria-*`, events…).
+
+```tsx
+<GlassChip icon="pin">Kitchener</GlassChip>
+```
+
+---
+
+## IconTile
+
+Icon tile — a Startline icon on a tinted square or circle, leading a row, card or note.
+Decorative: label the row, not the tile. Not a button (use IconButton for actions).
+
+Figma: Startline / Icon tile — https://www.figma.com/design/TiHKqEUApUi1FNNtRGzAC7/Startline?node-id=1022-5873
+
+Source: `src/components/icon-tile/IconTile.tsx`
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `icon` * | `IconName` |  | Figma nested Icon `Name`. |
+| `size` | `"md" \| "lg" \| "sm"` | `md` | Figma `Size`: lg 44, md 40, sm 32. |
+| `shape` | `"circle" \| "rounded"` | `rounded` | Figma `Shape`. |
+| `tone` | `"primary" \| "neutral" \| "brand" \| "surface" \| "warning"` | `brand` | Figma `Tone`: `brand` default, `neutral`, `surface` on tinted cards, `primary` filled (one per view), `warning`. |
+
+Also accepts the standard HTML attributes of its root element (`className`, `id`, `aria-*`, events…).
+
+```tsx
+<IconTile icon="globe" />
+```
+
+---
+
+## SegmentedControl
+
+Segmented control — switch between 2–4 views of the same content (My Path: Now, Soon, Later;
+Profile: Details, Priorities, Household, Privacy). A tab list: arrow keys move between segments,
+Home/End jump to the ends, and the order follows reading direction (RTL-safe).
+Not for moving between screens: use BottomNavigation.
+
+Figma: Startline / Segmented control — https://www.figma.com/design/TiHKqEUApUi1FNNtRGzAC7/Startline?node-id=1022-5706 (Segment https://www.figma.com/design/TiHKqEUApUi1FNNtRGzAC7/Startline?node-id=1022-5620)
+
+Source: `src/components/segmented-control/SegmentedControl.tsx`
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `options` * | `SegmentedControlOption[]` |  | 2–4 views of the same content (Figma `Options`). |
+| `value` * | `string` |  | The selected option's value. Exactly one is selected. |
+| `onValueChange` | `((value: string) => void)` |  | Called with the new value when the user picks a segment. |
+| `size` | `"md" \| "sm"` | `md` | Figma `Size`: md 44 px (view switches like Now / Soon / Later), sm 40 px (profile tabs). |
+| `aria-label` * | `string` |  | Accessible name for the group, e.g. "Plan timeframe". |
+
+Also accepts the standard HTML attributes of its root element (`className`, `id`, `aria-*`, events…).
+
+```tsx
+<SegmentedControl aria-label="Plan timeframe" value="now" onValueChange={setView}
+options={[{ value: "now", label: "Now" }, { value: "soon", label: "Soon" }, { value: "later", label: "Later" }]} />
 ```
 
 ---

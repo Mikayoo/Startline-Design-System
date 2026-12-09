@@ -111,9 +111,13 @@ import line, every prop with `values` and `default`. Check it before using a pro
 | `PriorityTile` | Picking goals in a 2-column grid | `icon` *, `label` *, `selected`, `onSelectedChange` |
 | `SelectField` | Choosing from a list (province, language) | `label` *, `options` *, `value`, `onValueChange` |
 | `ToggleRow` | A labelled switch in a settings/reminder list | `label` *, `checked`, `onCheckedChange` |
-| `Badge` | Read-only status | `status` neutral·info·success·warning·error, `size`, `dot` |
+| `Badge` | Read-only status or tag (not for actions) | `status` neutral·info·brand·surface·success·warning·error, `size`, `dot`, `icon` |
+| `Note` | Short supporting info with an icon (privacy, caution, urgent) | `tone` neutral·brand·warning·error, `title`, `icon`, children |
+| `GlassChip` | Label on a photo or brand surface | `tone` dark·light, `icon`, children |
+| `IconTile` | Decorative icon leading a row, card or note | `icon` *, `size` lg·md·sm, `shape` rounded·circle, `tone` brand·neutral·surface·primary·warning |
+| `SegmentedControl` | Switch between 2–4 views of the same content | `options` *, `value` *, `onValueChange`, `size` md·sm, `aria-label` * |
 | `Chip` | Filter toggle | `selected`, `onSelectedChange`, `size` sm·md, `leadingIcon` |
-| `SourceIndicator` | Where info comes from — **always on AI text** | `kind` official·verified·updated·ai-summary, `size` |
+| `SourceIndicator` | Where info comes from — **always on AI text** | `kind` official·verified·updated·ai-summary·outdated·not-verified, `size` |
 | `PlanCard` | A step in the user's plan (My Path) | `state` default·next, `step`, `topic`, `title` *, `time`, `location`, `image`, `href` * |
 | `ReviewRow` | One answer in a review/summary | `icon` *, `label` *, `value` *, `actionLabel`, `onAction` |
 | `TaskCard` | A next step with a visible action | `state` next·upcoming·complete, `title` *, `description`, `meta`, `actionLabel`, `actionHref`/`onAction` |
@@ -124,7 +128,7 @@ import line, every prop with `values` and `default`. Check it before using a pro
 | `BackButton` | Leaving a detail screen (= IconButton arrow-left) | `label`, `onClick` |
 | `BottomNavigation` | The 5 top-level destinations (floating v3.1 bar) | `active` *, `items` (labels/hrefs), `linkAs` (router Link) |
 | `AskStartlineAction` | Open the AI assistant from context | `format` compact·contextual, children |
-| `AIAssistantPanel` (+ `AIAssistantQuestion`, `AIAssistantSuggestions`) | An AI step | `state` entry·answer·escalation, `subtitle`, `footnote`, children |
+| `AIAssistantPanel` (+ `AIAssistantQuestion`, `AIAssistantSuggestions`) | An AI step | `state` entry·answer·escalation, `title`, `source` (answer; defaults to AI summary), `footnote`, children |
 
 ### Screen patterns (App v3.1)
 
