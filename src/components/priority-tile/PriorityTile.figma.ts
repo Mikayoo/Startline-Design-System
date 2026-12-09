@@ -4,7 +4,8 @@
 import figma from "figma";
 const instance = figma.selectedInstance;
 const selected = instance.getEnum("State", { Default: false, Selected: true });
-const icon = instance.getInstanceSwap("Icon");
+const tile = instance.findInstance("Icon tile");
+const icon = tile && tile.type === "INSTANCE" ? tile.getInstanceSwap("Icon") : undefined;
 let iconName = "home";
 if (icon && icon.type === "INSTANCE") { const n = icon.getPropertyValue("Name"); if (typeof n === "string") iconName = n.toLowerCase().replace(/ /g, "-"); }
 export default {

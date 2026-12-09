@@ -5,7 +5,7 @@ import figma from "figma";
 const instance = figma.selectedInstance;
 
 const type = instance.getEnum("Type", { Initials: "initials", Icon: "icon" });
-const size = instance.getEnum("Size", { SM: "sm", MD: "md", LG: "lg" });
+const size = instance.getEnum("Size", { SM: "sm", MD: "md", LG: "lg", XL: "xl" });
 const initials = instance.getString("Initials");
 
 export default {

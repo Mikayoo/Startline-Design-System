@@ -1,0 +1,7 @@
+# Netlify mirror of the Storybook catalogue (the primary copy is GitHub Pages).
+[build]
+  command = "npm run build-storybook"
+  publish = "storybook-static"
+
+[build.environment]
+  NODE_VERSION = "22"

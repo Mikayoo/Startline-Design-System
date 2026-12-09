@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Figma ↔ code parity pass (Dec 9): all 187 variables and text styles match the token export exactly. Figma gained Focus states on
+  Switch, Chip, Choice card, Priority tile, Ask Startline Action and Settings row (the code already had them), an optional
+  Description on Toggle row, and Avatar Size XL. Icon tile now has an `Icon` property; Card header, Quick action, Review row,
+  Choice card, Priority tile and Document card expose their tile, replacing `Icon` properties that no longer reached any layer.
+  Code Connect for those components now reads the icon from the exposed tile
+- Netlify config (`netlify.toml`) for the Storybook mirror
 - New `Note` (Figma `Startline / Note`): icon + optional title + body in Neutral, Brand, Warning or Error tone. 30 one-off note
   frames on the app and onboarding screens now use it
 - New `GlassChip` (Figma `Startline / Glass chip`): label on photos and brand surfaces, Dark or Light. 19 one-off frames now use it

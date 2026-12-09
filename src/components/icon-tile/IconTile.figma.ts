@@ -8,7 +8,7 @@ const size = instance.getEnum("Size", { LG: "lg", MD: "md", SM: "sm" });
 const shape = instance.getEnum("Shape", { Rounded: "rounded", Circle: "circle" });
 const tone = instance.getEnum("Tone", { Brand: "brand", Neutral: "neutral", Surface: "surface", Primary: "primary", Warning: "warning" });
 let iconName = "info";
-const icon = instance.findInstance("Startline / Icon");
+const icon = instance.getInstanceSwap("Icon");
 if (icon && icon.type === "INSTANCE") { const n = icon.getPropertyValue("Name"); if (typeof n === "string") iconName = n.toLowerCase().replace(/ /g, "-"); }
 
 export default {

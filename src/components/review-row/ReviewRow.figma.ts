@@ -3,7 +3,8 @@
 // component=ReviewRow
 import figma from "figma";
 const instance = figma.selectedInstance;
-const icon = instance.getInstanceSwap("Icon");
+const tile = instance.findInstance("Icon tile");
+const icon = tile && tile.type === "INSTANCE" ? tile.getInstanceSwap("Icon") : undefined;
 let iconName = "file";
 if (icon && icon.type === "INSTANCE") { const n = icon.getPropertyValue("Name"); if (typeof n === "string") iconName = n.toLowerCase().replace(/ /g, "-"); }
 export default {

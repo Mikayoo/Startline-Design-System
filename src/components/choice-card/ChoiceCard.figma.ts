@@ -6,7 +6,8 @@ const instance = figma.selectedInstance;
 const control = instance.getEnum("Control", { Radio: "radio", Check: "check" });
 const selected = instance.getEnum("State", { Default: false, Selected: true });
 const helper = instance.getBoolean("Show helper") ? instance.getString("Helper") : null;
-const icon = instance.getInstanceSwap("Icon");
+const tile = instance.findInstance("Icon tile");
+const icon = tile && tile.type === "INSTANCE" ? tile.getInstanceSwap("Icon") : undefined;
 let iconName = null;
 if (icon && icon.type === "INSTANCE") { const n = icon.getPropertyValue("Name"); if (typeof n === "string") iconName = n.toLowerCase().replace(/ /g, "-"); }
 export default {
